@@ -1,0 +1,18 @@
+T-001,Mad Max: Furia en el camino,Acción,120,2015,44.90
+T-002,El conjuro,Terror,111,2013,39.99
+T-003,Una guerra de película,Comedia,106,2008,34.90
+T-004,La La Land: Una historia de amor,Romance,128,2016,49.99
+T-005,Harry Potter y la piedra filosofal,Fantasía,152,2001,54.90
+T-006,El origen,Ciencia Ficción,148,2010,49.90
+T-007,En busca de la felicidad,Drama,117,2006,39.90
+T-008,Parque Jurásico,Aventura,127,1993,44.99
+T-009,Top Gun: Maverick,Acción,131,2022,59.99
+T-010,Annabelle 2: La creación,Terror,109,2017,39.90
+T-011,La máscara,Comedia,101,1994,29.90
+T-012,Cuestión de tiempo,Romance,123,2013,34.99
+T-013,El señor de los anillos: La comunidad del anillo,Fantasía,178,2001,54.99
+T-014,Duna: Parte Dos,Ciencia Ficción,166,2024,64.90
+T-015,Forrest Gump,Drama,142,1994,44.90
+T-016,Volver al futuro,Aventura,116,1985,34.90
+T-017,Chicas pesadas,Comedia,96,2004
+T-018,Volver al futuro Parte II,Ciencia Ficción,ciento ocho,1989,39.99
