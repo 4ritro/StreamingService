@@ -1,0 +1,18 @@
+T-001,Operación Medianoche,Acción,112,2023,45.00
+T-002,El silencio del sótano,Terror,96,2022,32.50
+T-003,Viernes sin plan,Comedia,101,2024,36.00
+T-004,Cartas en la estación,Romance,108,2021,34.50
+T-005,El bosque de cristal,Fantasía,124,2024,48.00
+T-006,Órbita de ceniza,Ciencia Ficción,118,2025,52.00
+T-007,La última cosecha,Drama,105,2020,29.90
+T-008,Mapa de las mareas,Aventura,114,2023,42.00
+T-009,Ruta de escape,Acción,103,2019,31.00
+T-010,Sombras en el faro,Terror,92,2025,39.50
+T-011,Manual para llegar tarde,Comedia,89,2018,25.00
+T-012,Un verano en la estación,Romance,99,2022,33.00
+T-013,La brújula encantada,Fantasía,116,2021,40.00
+T-014,Órbita de hielo,Ciencia Ficción,130,2026,55.90
+T-015,Después de la lluvia,Drama,111,2024,37.00
+T-016,El mapa del viento,Aventura,107,2025,41.50
+T-017,Noche en la azotea,Comedia,95,2023
+T-018,Ecos del asteroide,Ciencia Ficción,cien,2026,44.00
