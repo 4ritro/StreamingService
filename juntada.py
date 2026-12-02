@@ -1,4 +1,3 @@
-catalogo = {}
 # funciones auxiliares
 def pedir_texto(msg="texto aqui"):
     # pide y valida un texto sin comas
