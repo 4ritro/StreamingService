@@ -164,11 +164,11 @@ def main():
         case 2:
             pass
         case 3:
-            pass
+            agregar_registro()
         case 4:
-            pass
+            modificar_registro()
         case 5:
-            pass
+            eliminar_registro()
         case 6:
             pass
         case 7:
