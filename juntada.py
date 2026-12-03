@@ -308,6 +308,17 @@ def modificar_registro(): # opción 4
         campos = tuple(lista_campos)
         catalogo[clave] = campos
         print(f"Producto {clave} actualizado:", campos)
+        # clave, titulo, genero, duracion, año, precio
+        lineas = []
+        with open("catalogo (2).txt", "r", encoding="utf-8") as f:
+            for linea in f:
+                lineas.append(linea)
+        with open("catalogo (2).txt", "w", encoding="utf-8") as f:
+            for linea in lineas:
+                if linea.startswith(clave):
+                    f.write(f"{clave},{lista_campos[0]},{lista_campos[1]},{str(lista_campos[2])},{str(lista_campos[3])},{str(lista_campos[4])}")
+                else:
+                    f.write(linea)
     except UnboundLocalError:
         # si el usuario decide no hacer un cambio, habrá un error porque "cosa" no tiene valor
         # este try hace que se ingore el cambio, pues de todas formas no hubo cambio
