@@ -435,7 +435,7 @@ def main():
         cargar_movimientos(movimientos)
         print("------------------------")
         print("""0) Salir\n1) Mostrar catálogo\n2) Buscar por texto\n3) Agregar película\n4) Modificar película
-5) Eliminar película\n6) Registrar pedido\n7) Historial\n8) Resumen por categoría\10) Alertas\n11) Ranking\n12) Reporte""")
+5) Eliminar película\n6) Registrar pedido\n7) Historial\n8) Resumen por categoría\n9) Película más vista\n10) Alertas\n11) Ranking\n12) Reporte""")
         op = pedir_int("-> ", "Pon el número de la opción que quieras realizar")
         match op:
             case 1: # mostrar catálogo
