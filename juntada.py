@@ -159,29 +159,31 @@ def eliminar_registro(): # opción 5
 def main():
     op = input()
     match op:
-        case 1:
+        case 1: # mostrar catálogo
             pass
-        case 2:
+        case 2: # buscar por texto
             pass
-        case 3:
+        case 3: # agregar registro
             agregar_registro()
-        case 4:
+        case 4: # modificar registro
             modificar_registro()
-        case 5:
+        case 5: # eliminar registro
             eliminar_registro()
-        case 6:
+        case 6: # registrar movimiento
             pass
-        case 7:
+        case 7: # historial
             pass
-        case 8:
+        case 8: # resumen por categoría 
             pass
-        case 9:
+        case 9: # elemento mayor valor
             pass
-        case 10:
+        case 10: # alerta
             pass
-        case 11:
+        case 11: # ranking
             pass
-        case 0:
+        case 12: # reporte
+            pass
+        case 0: # salir y guardar
             pass
         case _:
             print("Esa opción no existe")
