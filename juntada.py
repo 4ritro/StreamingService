@@ -432,8 +432,10 @@ def clave_mayor(resumen):
 def main():
     cargar_catalogo(catalogo)
     cargar_movimientos(movimientos)
-    op = pedir_int("""0) Salir\n1) Mostrar catálogo\n2) Buscar por texto\n3) Agregar película\n4) Modificar película
-    5) Eliminar película\n6) Registrar pedido\n7) Historial\n8) Resumen por categoría\10) Alertas\n 11) Ranking\n12) Reporte""")
+    print("------------------------")
+    print("""0) Salir\n1) Mostrar catálogo\n2) Buscar por texto\n3) Agregar película\n4) Modificar película
+5) Eliminar película\n6) Registrar pedido\n7) Historial\n8) Resumen por categoría\10) Alertas\n11) Ranking\n12) Reporte""")
+    op = pedir_int("-> ", "Pon el número de la opción que quieras realizar")
     match op:
         case 1: # mostrar catálogo
             if checar_catalogo_vacio():
