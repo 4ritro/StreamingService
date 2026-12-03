@@ -435,9 +435,15 @@ def main():
             
         case 11: # ranking
             rank, gastos = pelicula_ranking(movimientos, catalogo)
+            print("Peliculas que más generan: ")
             for peli,puesto in rank.items():
                 print(f"{peli} - lugar {puesto} (${gastos[peli]})")
-            
+            print()
+            print("Clientes que más generan: ")    
+            rank2, gastos2 = cliente_ranking(movimientos, catalogo)
+            for cliente,puesto2 in rank2.items():
+                print(f"{cliente} - lugar {puesto2} (${gastos2[cliente]})")
+                
         case 12: # reporte
             generar_reporte(catalogo, movimientos, clave_mayor(genero_mas_visto(catalogo, movimientos)))
             print("guardado exitosamente")
@@ -446,4 +452,3 @@ def main():
         case _:
             print("Esa opción no existe")
 main()
-
