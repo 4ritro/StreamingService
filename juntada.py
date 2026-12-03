@@ -256,7 +256,7 @@ def agregar_registro(): # opcion 3
     # guarda el nuevo registro en el catálogo
     catalogo[clave] = (titulo, genero, duracion, año, precio)
     with open(archivoc, "a", encoding="utf-8") as f:
-        f.write(f"{clave},{titulo},{genero},{str(duracion)},{str(año)},{str(precio)}")
+        f.write(f"{clave},{titulo},{genero},{str(duracion)},{str(año)},{str(precio)}\n")
 def modificar_registro(): # opción 4
     # cambia un campo en un registro ya existente
     while True:
@@ -316,7 +316,7 @@ def modificar_registro(): # opción 4
         with open(archivoc, "w", encoding="utf-8") as f:
             for linea in lineas:
                 if linea.startswith(clave):
-                    f.write(f"{clave},{lista_campos[0]},{lista_campos[1]},{str(lista_campos[2])},{str(lista_campos[3])},{str(lista_campos[4])}")
+                    f.write(f"{clave},{lista_campos[0]},{lista_campos[1]},{str(lista_campos[2])},{str(lista_campos[3])},{str(lista_campos[4])}\n")
                 else:
                     f.write(linea)
     except UnboundLocalError:
