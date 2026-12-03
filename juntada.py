@@ -256,7 +256,7 @@ def agregar_registro(): # opcion 3
     # guarda el nuevo registro en el catálogo
     catalogo[clave] = (titulo, genero, duracion, año, precio)
     with open(archivoc, "a", encoding="utf-8") as f:
-        f.write(clave, titulo, genero, str(duracion), str(año), str(precio), sep=",")
+        f.write(f"{clave},{titulo},{genero},{str(duracion)},{str(año)},{str(precio)}")
 def modificar_registro(): # opción 4
     # cambia un campo en un registro ya existente
     while True:
