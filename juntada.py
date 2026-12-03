@@ -25,8 +25,8 @@ PREGUNTAS DE NEGOCIO
 """
 """ Declaraciones iniciales """
 # archivos
-archivom = "movimientos.txt"
-archivoc = "catalogo.txt"
+archivom = "movimientos (1).txt"
+archivoc = "catalogo (2).txt"
 ARCHIVO_REPORTE = "reporte.txt"
 # esctructuras
 catalogo = {}
