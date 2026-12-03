@@ -1,3 +1,11 @@
+""" Declaraciones iniciales """
+# archivos
+archivom = "movimientos.txt"
+archivoc = "catalogo.txt"
+ARCHIVO_REPORTE = "reporte.txt"
+# variables
+catalogo = {}
+movimientos = []
 """ Funciones auxiliares """
 def pedir_texto(msg="texto aqui"):
     # pide y valida un texto sin comas
