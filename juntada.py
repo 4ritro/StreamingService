@@ -193,7 +193,7 @@ def mayor_actividad(movimientos):
         if rentas[d] == rentas[mayor]:
             mejores_clientes.append(d)
     return mejores_clientes
-def generar_reporte(catalogo, movimientos):
+def generar_reporte(catalogo, movimientos, clave_mayor):
     with open(ARCHIVO_REPORTE, "w", encoding = "utf-8") as f:
         f.write(f"Numero de registros: {len(catalogo)}\n")
         f.write(f"Numero de movimientos: {len(movimientos)}\n")
@@ -211,6 +211,8 @@ def generar_reporte(catalogo, movimientos):
         p_mayor_gasto = mayor_dinero(a,b)
         for usuario, gasto in p_mayor_gasto.items():
             f.write(f"{usuario}: ${gasto:.2f}\n")
+        f.write("Género más visto\n")
+        f.write(f"{str(clave_mayor[0])}: {str(clave_mayor[1])}\n")
 """ Pablo Kick """
 def buscar_por_texto(): # opción 2
     # devuelve las claves con coincidencias entre el texto ingresado y los títulos
@@ -347,7 +349,7 @@ def registrar_pedido(fecha, catalogo, movimientos):
     print(movimientos)
 def fecha_valida():
     fecha = input("Ingresa la fecha: ")
-    if "-" not in fecha:
+    if len(fecha) < 10 or "-" != fecha[4] or "-" != fecha[7]:
         return -1
     fecha_lista = fecha.split("-")
     nueva_fecha = fecha_lista[0] + fecha_lista[1] + fecha_lista[2]
@@ -373,6 +375,15 @@ def ingresos_por_categoria(catalogo, movimientos):
                 resumen[datos[1]] += int(i[3])
     for nombre, datos in resumen.items():
         print(f"{nombre}: {datos}")
+    return resumen
+def genero_mas_visto(catalogo, movimientos):
+    resumen = {}
+    for i in movimientos:
+        for nombre, datos in catalogo.items():
+            if nombre == i[2] and datos[1] not in resumen:
+                resumen[datos[1]] = int(i[3])
+            elif nombre == i[2]:
+                resumen[datos[1]] += int(i[3])
     return resumen
 def unidades_por_producto(catalogo, movimientos):
     resumen = {}
@@ -428,10 +439,11 @@ def main():
                 print(f"{peli} - lugar {puesto} (${gastos[peli]})")
             
         case 12: # reporte
-            generar_reporte(catalogo, movimientos)
+            generar_reporte(catalogo, movimientos, clave_mayor(genero_mas_visto(catalogo, movimientos)))
             print("guardado exitosamente")
         case 0: # salir y guardar
             return
         case _:
             print("Esa opción no existe")
 main()
+
