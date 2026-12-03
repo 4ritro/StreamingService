@@ -32,6 +32,10 @@ ARCHIVO_REPORTE = "reporte.txt"
 catalogo = {}
 movimientos = []
 """ Funciones auxiliares """
+def checar_catalogo_vacio():
+    if len(catalogo) <= 0:
+        return False
+    return True
 def pedir_texto(msg="texto aqui"):
     # pide y valida un texto sin comas
     texto = input(msg)
@@ -421,42 +425,54 @@ def main():
     5) Eliminar película\n6) Registrar pedido\n7) Historial\n8) Resumen por categoría\10) Alertas\n 11) Ranking\n12) Reporte""")
     match op:
         case 1: # mostrar catálogo
-            mostrar_catalogo(catalogo)
+            if checar_catalogo_vacio():
+                mostrar_catalogo(catalogo)
         case 2: # buscar por texto
-            print(buscar_por_texto())
+            if checar_catalogo_vacio():
+                print(buscar_por_texto())
         case 3: # agregar registro
             agregar_registro()
         case 4: # modificar registro
-            modificar_registro()
+            if checar_catalogo_vacio():
+                modificar_registro()
         case 5: # eliminar registro
-            eliminar_registro()
+            if checar_catalogo_vacio():
+                eliminar_registro()
         case 6: # registrar movimiento
-            registrar_pedido(fecha_valida(), catalogo, movimientos)
+            if checar_catalogo_vacio():
+                registrar_pedido(fecha_valida(), catalogo, movimientos)
         case 7: # historial
-            historial_cliente(catalogo, movimientos)
+            if checar_catalogo_vacio():
+                historial_cliente(catalogo, movimientos)
         case 8: # resumen por categoría 
-            print(clave_mayor(ingresos_por_categoria(catalogo, movimientos))[0])
+            if checar_catalogo_vacio():
+                print(clave_mayor(ingresos_por_categoria(catalogo, movimientos))[0])
         case 9: # elemento mayor valor
-            print(f"{clave_mayor(unidades_por_producto(catalogo, movimientos))[0]}, {clave_mayor(unidades_por_producto(catalogo, movimientos))[1]} veces siendo rentada")
+            if checar_catalogo_vacio():
+                print(f"{clave_mayor(unidades_por_producto(catalogo, movimientos))[0]}, {clave_mayor(unidades_por_producto(catalogo, movimientos))[1]} veces siendo rentada")
         case 10: # alerta
-            cumplen = alerta(catalogo)
-            for i in cumplen:
-                print(f"{i}")
-            print("Estas peliculas son antiguas, se recomienda reemplazarlas si sus rentas estan bajas")
+            if checar_catalogo_vacio():
+                cumplen = alerta(catalogo)
+                for i in cumplen:
+                    print(f"{i}")
+                print("Estas peliculas son antiguas, se recomienda reemplazarlas si sus rentas estan bajas")
         case 11: # ranking
-            rank, gastos = pelicula_ranking(movimientos, catalogo)
-            print("Peliculas que más generan: ")
-            for peli,puesto in rank.items():
-                print(f"{peli} - lugar {puesto} (${gastos[peli]})")
-            print()
-            print("Clientes que más generan: ")    
-            rank2, gastos2 = cliente_ranking(movimientos, catalogo)
-            for cliente,puesto2 in rank2.items():
-                print(f"{cliente} - lugar {puesto2} (${gastos2[cliente]})")
+            if checar_catalogo_vacio():
+                rank, gastos = pelicula_ranking(movimientos, catalogo)
+                print("Peliculas que más generan: ")
+                for peli,puesto in rank.items():
+                    print(f"{peli} - lugar {puesto} (${gastos[peli]})")
+                print()
+                print("Clientes que más generan: ")    
+                rank2, gastos2 = cliente_ranking(movimientos, catalogo)
+                for cliente,puesto2 in rank2.items():
+                    print(f"{cliente} - lugar {puesto2} (${gastos2[cliente]})")
         case 12: # reporte
-            generar_reporte(catalogo, movimientos, clave_mayor(genero_mas_visto(catalogo, movimientos)))
-            print("guardado exitosamente")
+            if checar_catalogo_vacio():
+                generar_reporte(catalogo, movimientos, clave_mayor(genero_mas_visto(catalogo, movimientos)))
+                print("guardado exitosamente")
         case 0: # salir y guardar
+            print("Saliste")
             return
         case _:
             print("Esa opción no existe")
