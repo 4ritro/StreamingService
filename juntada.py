@@ -339,49 +339,49 @@ def registrar_pedido(fecha, catalogo, movimientos):
     if clave not in catalogo:
         print("La clave del producto no se encuentra en el catálogo")
         return
-    minutos = int(input("Cuantos minutos la haz visto????"))
-    dias = int(input("Ingresa los días que se va a rentar: "))
+    minutos = pedir_int(msg_input = "Ingresa los minutos que lo haz visto: ")
+    dias = pedir_int(msg_input = "Ingresa los días que se va a rentar: ")
     with open("movimientos.txt", "a", encoding = "utf-8") as f:
         f.write(fecha + "," + usuario + "," + clave + "," + str(minutos) + "," + str(dias) + "\n")
     movimientos.append((fecha, usuario, clave, minutos, dias))
     print(movimientos)
 def fecha_valida():
     fecha = input("Ingresa la fecha: ")
+    if "-" not in fecha:
+        return -1
     fecha_lista = fecha.split("-")
     nueva_fecha = fecha_lista[0] + fecha_lista[1] + fecha_lista[2]
-    if nueva_fecha.isdigit():
+    if nueva_fecha.isdigit() and len(nueva_fecha) == 8 and len(fecha_lista[0]) == 4 and len(fecha_lista[1]) == 2:
         return fecha
     else:
         return -1
-def historial_cliente():
+def historial_cliente(catalogo, movimientos):
     busqueda = input("Ingresa una persona o clave: ")
-    with open("movimientos.txt", encoding = "utf-8") as f:
-        for linea in f:
-            fecha, usuario, clave, minutos, dias = linea.strip().split(",")
-            if clave == busqueda:
-                print(f"{fecha} {clave} {dias} días y {minutos} vistos")
-            elif usuario == busqueda:
-                print(f"{fecha} {clave} {dias} días y {minutos} vistos")
-def ingresos_por_categoria(catalogo):
+    for i in movimientos:
+        for nombre, datos in catalogo.items():
+            if i[2] == busqueda and nombre == i[2]:
+                print(f"{i[0]} {datos[0]}, rentado {i[4]} días y {i[3]} minutos vistos")
+            elif i[1] == busqueda and nombre == i[2]:
+                print(f"{i[0]} {datos[0]}, rentado {i[4]} días y {i[3]} minutos vistos")
+def ingresos_por_categoria(catalogo, movimientos):
     resumen = {}
-    with open("movimientos.txt", encoding = "utf-8") as f:
-        for linea in f:
-            fecha, usuario, clave, minutos, dias = linea.strip().split(",")
-            for nombre, datos in catalogo.items():
-                if nombre == clave and datos[1] not in resumen:
-                    resumen[datos[1]] = int(minutos)
-                elif nombre == clave:
-                    resumen[datos[1]] += int(minutos)
+    for i in movimientos:
+        for nombre, datos in catalogo.items():
+            if nombre == i[2] and datos[1] not in resumen:
+                resumen[datos[1]] = int(i[3])
+            elif nombre == i[2]:
+                resumen[datos[1]] += int(i[3])
+    for nombre, datos in resumen.items():
+        print(f"{nombre}: {datos}")
     return resumen
-def unidades_por_producto():
+def unidades_por_producto(catalogo, movimientos):
     resumen = {}
-    with open("movimientos.txt", encoding = "utf-8") as f:
-        for linea in f:
-            fecha, usuario, clave, minutos, dias = linea.strip().split(",")
-            if clave not in resumen:
-                resumen[clave] = int(dias)
-            elif clave in resumen:
-                resumen[clave] += int(dias)
+    for i in movimientos:
+        for nombre, datos in catalogo.items():
+            if i[2] == nombre and datos[0] not in resumen:
+                resumen[datos[0]] = 1
+            elif i[2] == nombre and datos[0] in resumen:
+                resumen[datos[0]] += 1
     return resumen
 def clave_mayor(resumen):
     mayor = 0
@@ -408,13 +408,13 @@ def main():
         case 5: # eliminar registro
             eliminar_registro()
         case 6: # registrar movimiento
-            registrar_predido(fecha, catalogo, movimiento)
+            registrar_pedido(fecha_valida(), catalogo, movimientos)
         case 7: # historial
-            historial_cliente()
+            historial_cliente(catalogo, movimientos)
         case 8: # resumen por categoría 
-            ingresos_por_categoria(catalogo)
+            print(clave_mayor(ingresos_por_categoria(catalogo, movimientos))[0])
         case 9: # elemento mayor valor
-            clave_mayor(resumen)
+            print(f"{clave_mayor(unidades_por_producto(catalogo, movimientos))[0]}, {clave_mayor(unidades_por_producto(catalogo, movimientos))[1]} veces siendo rentada")
         case 10: # alerta
             cumplen = alerta(catalogo)
             for i in cumplen:
