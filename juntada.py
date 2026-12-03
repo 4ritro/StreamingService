@@ -255,7 +255,7 @@ def agregar_registro(): # opcion 3
             break
     # guarda el nuevo registro en el catálogo
     catalogo[clave] = (titulo, genero, duracion, año, precio)
-    with open("catalogo (2).txt", "a", encoding="utf-8") as f:
+    with open(archivoc, "a", encoding="utf-8") as f:
         f.write(clave, titulo, genero, str(duracion), str(año), str(precio), sep=",")
 def modificar_registro(): # opción 4
     # cambia un campo en un registro ya existente
@@ -310,10 +310,10 @@ def modificar_registro(): # opción 4
         print(f"Producto {clave} actualizado:", campos)
         # clave, titulo, genero, duracion, año, precio
         lineas = []
-        with open("catalogo (2).txt", "r", encoding="utf-8") as f:
+        with open(archivoc, "r", encoding="utf-8") as f:
             for linea in f:
                 lineas.append(linea)
-        with open("catalogo (2).txt", "w", encoding="utf-8") as f:
+        with open(archivoc, "w", encoding="utf-8") as f:
             for linea in lineas:
                 if linea.startswith(clave):
                     f.write(f"{clave},{lista_campos[0]},{lista_campos[1]},{str(lista_campos[2])},{str(lista_campos[3])},{str(lista_campos[4])}")
@@ -335,7 +335,7 @@ def eliminar_registro(): # opción 5
     seguro = input("Confirmar eliminación (s/n): ").strip().lower()
     if seguro == "s":
         # si confirman, tiene que checar que no haya movimientos con esa clave
-        with open("movimientos (1).txt", encoding="utf-8") as f:
+        with open(archivom, encoding="utf-8") as f:
             lectura = f.read()
             if clave in lectura:
                 print("No se puede eliminar ese registro")
@@ -344,10 +344,10 @@ def eliminar_registro(): # opción 5
                 del catalogo[clave]
                 # reescribe el archivo catalogo.txt sin la película eliminada
                 lineas = []
-                with open("catalogo (2).txt", "r", encoding="utf-8") as f:
+                with open(archivoc, "r", encoding="utf-8") as f:
                     for linea in f:
                         lineas.append(linea)
-                with open("catalogo (2).txt", "w", encoding="utf-8") as f:
+                with open(archivoc, "w", encoding="utf-8") as f:
                     for linea in lineas:
                         if linea.startswith(clave):
                             continue
