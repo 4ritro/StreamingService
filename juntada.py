@@ -430,63 +430,64 @@ def clave_mayor(resumen):
     return (mayor_nombre, mayor)
 """ Función Principal Principal """
 def main():
-    cargar_catalogo(catalogo)
-    cargar_movimientos(movimientos)
-    print("------------------------")
-    print("""0) Salir\n1) Mostrar catálogo\n2) Buscar por texto\n3) Agregar película\n4) Modificar película
+    while True:
+        cargar_catalogo(catalogo)
+        cargar_movimientos(movimientos)
+        print("------------------------")
+        print("""0) Salir\n1) Mostrar catálogo\n2) Buscar por texto\n3) Agregar película\n4) Modificar película
 5) Eliminar película\n6) Registrar pedido\n7) Historial\n8) Resumen por categoría\10) Alertas\n11) Ranking\n12) Reporte""")
-    op = pedir_int("-> ", "Pon el número de la opción que quieras realizar")
-    match op:
-        case 1: # mostrar catálogo
-            if checar_catalogo_vacio():
-                mostrar_catalogo(catalogo)
-        case 2: # buscar por texto
-            if checar_catalogo_vacio():
-                print(buscar_por_texto())
-        case 3: # agregar registro
-            agregar_registro()
-        case 4: # modificar registro
-            if checar_catalogo_vacio():
-                modificar_registro()
-        case 5: # eliminar registro
-            if checar_catalogo_vacio():
-                eliminar_registro()
-        case 6: # registrar movimiento
-            if checar_catalogo_vacio():
-                registrar_pedido(fecha_valida(), catalogo, movimientos)
-        case 7: # historial
-            if checar_catalogo_vacio():
-                historial_cliente(catalogo, movimientos)
-        case 8: # resumen por categoría 
-            if checar_catalogo_vacio():
-                print(clave_mayor(ingresos_por_categoria(catalogo, movimientos))[0])
-        case 9: # elemento mayor valor
-            if checar_catalogo_vacio():
-                print(f"{clave_mayor(unidades_por_producto(catalogo, movimientos))[0]}, {clave_mayor(unidades_por_producto(catalogo, movimientos))[1]} veces siendo rentada")
-        case 10: # alerta
-            if checar_catalogo_vacio():
-                cumplen = alerta(catalogo)
-                for i in cumplen:
-                    print(f"{i}")
-                print("Estas peliculas son antiguas, se recomienda reemplazarlas si sus rentas estan bajas")
-        case 11: # ranking
-            if checar_catalogo_vacio():
-                rank, gastos = pelicula_ranking(movimientos, catalogo)
-                print("Peliculas que más generan: ")
-                for peli,puesto in rank.items():
-                    print(f"{peli} - lugar {puesto} (${gastos[peli]})")
-                print()
-                print("Clientes que más generan: ")    
-                rank2, gastos2 = cliente_ranking(movimientos, catalogo)
-                for cliente,puesto2 in rank2.items():
-                    print(f"{cliente} - lugar {puesto2} (${gastos2[cliente]})")
-        case 12: # reporte
-            if checar_catalogo_vacio():
-                generar_reporte(catalogo, movimientos, clave_mayor(genero_mas_visto(catalogo, movimientos)))
-                print("guardado exitosamente")
-        case 0: # salir y guardar
-            print("Saliste")
-            return
-        case _:
-            print("Esa opción no existe")
+        op = pedir_int("-> ", "Pon el número de la opción que quieras realizar")
+        match op:
+            case 1: # mostrar catálogo
+                if checar_catalogo_vacio():
+                    mostrar_catalogo(catalogo)
+            case 2: # buscar por texto
+                if checar_catalogo_vacio():
+                    print(buscar_por_texto())
+            case 3: # agregar registro
+                agregar_registro()
+            case 4: # modificar registro
+                if checar_catalogo_vacio():
+                    modificar_registro()
+            case 5: # eliminar registro
+                if checar_catalogo_vacio():
+                    eliminar_registro()
+            case 6: # registrar movimiento
+                if checar_catalogo_vacio():
+                    registrar_pedido(fecha_valida(), catalogo, movimientos)
+            case 7: # historial
+                if checar_catalogo_vacio():
+                    historial_cliente(catalogo, movimientos)
+            case 8: # resumen por categoría 
+                if checar_catalogo_vacio():
+                    print(clave_mayor(ingresos_por_categoria(catalogo, movimientos))[0])
+            case 9: # elemento mayor valor
+                if checar_catalogo_vacio():
+                    print(f"{clave_mayor(unidades_por_producto(catalogo, movimientos))[0]}, {clave_mayor(unidades_por_producto(catalogo, movimientos))[1]} veces siendo rentada")
+            case 10: # alerta
+                if checar_catalogo_vacio():
+                    cumplen = alerta(catalogo)
+                    for i in cumplen:
+                        print(f"{i}")
+                    print("Estas peliculas son antiguas, se recomienda reemplazarlas si sus rentas estan bajas")
+            case 11: # ranking
+                if checar_catalogo_vacio():
+                    rank, gastos = pelicula_ranking(movimientos, catalogo)
+                    print("Peliculas que más generan: ")
+                    for peli,puesto in rank.items():
+                        print(f"{peli} - lugar {puesto} (${gastos[peli]})")
+                    print()
+                    print("Clientes que más generan: ")    
+                    rank2, gastos2 = cliente_ranking(movimientos, catalogo)
+                    for cliente,puesto2 in rank2.items():
+                        print(f"{cliente} - lugar {puesto2} (${gastos2[cliente]})")
+            case 12: # reporte
+                if checar_catalogo_vacio():
+                    generar_reporte(catalogo, movimientos, clave_mayor(genero_mas_visto(catalogo, movimientos)))
+                    print("guardado exitosamente")
+            case 0: # salir y guardar
+                print("Saliste")
+                return
+            case _:
+                print("Esa opción no existe")
 main()
