@@ -328,7 +328,7 @@ def eliminar_registro(): # opción 5
     while True:
         clave = input("Producto a eliminar (clave): ")
         if validar_clave(clave, True):
-            print(f"Producto {clave}: {catalogo[clave][1::]}")
+            print(f"Producto {clave}: {catalogo[clave][0::]}")
             break
         else:
             print("Clave no existe")
