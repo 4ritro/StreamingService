@@ -34,7 +34,7 @@ movimientos = []
 """ Funciones auxiliares """
 def checar_catalogo_vacio():
     if len(catalogo) <= 0:
-      print("Catalogo vacio")
+        print("Catalogo vacio")
         return False
     return True
 def pedir_texto(msg="texto aqui"):
