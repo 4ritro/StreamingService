@@ -401,12 +401,12 @@ def clave_mayor(resumen):
             mayor = datos
             mayor_nombre = nombre
     return (mayor_nombre, mayor)
-
 """ Función Principal Principal """
 def main():
     cargar_catalogo(catalogo)
     cargar_movimientos(movimientos)
-    op = pedir_int()
+    op = pedir_int("""0) Salir\n1) Mostrar catálogo\n2) Buscar por texto\n3) Agregar película\n4) Modificar película
+    5) Eliminar película\n6) Registrar pedido\n7) Historial\n8) Resumen por categoría\10) Alertas\n 11) Ranking\n12) Reporte""")
     match op:
         case 1: # mostrar catálogo
             mostrar_catalogo(catalogo)
