@@ -381,7 +381,7 @@ def fecha_valida():
         return -1
     fecha_lista = fecha.split("-")
     try:
-        if not validar_año(int(fecha_lista[0])) or int(fecha_lista[1]) > 12 or int(fecha_lista[1]) < 1 or int(fecha_lista[2]) > 31 or int(fecha_lista) < 1:
+        if not validar_año(int(fecha_lista[0])) or int(fecha_lista[1]) > 12 or int(fecha_lista[1]) < 1 or int(fecha_lista[2]) > 31 or int(fecha_lista[2]) < 1:
             return -1
         elif (fecha_lista[1] == "04" or fecha_lista[1] == "06" or fecha_lista[1] == "09" or fecha_lista[1] == "11") and int(fecha_lista[2]) > 30:
             return -1
