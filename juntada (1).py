@@ -7,8 +7,8 @@ Integrantes y parte a cargo:
 José Hurtado - A01255215 - Parte 1 y 5 - registrar_pedido() fecha_valida() historial_cliente() ingresos_por_categoria() unidades_por_producto() clave_mayor()
 Arturo Valenzuela - A01255217 - Parte 3 y 4 - cargar_catalogo() cargar_movimientos() mostrar_catalogo() alerta() cliente_ranking() pelicula_ranking()
                                               mayor_dinero() mayor_actividad() generar_reporte()
-Pablo Zazueta - A01255184 - Parte 2 - checar_catalogo_vacio() pedir_texto() pedir_int() pedir_float() validar_clave() validar_año() validar_duracion() 
-                                      validar_precio() agregar_registro() modificar_registro() eliminar_registro()
+Pablo Zazueta - A01255184 - Parte 2 - pedir_texto() pedir_int() pedir_float() validar_clave() validar_año() validar_duracion() 
+                                      validar_precio() agregar_registro() modificar_registro() eliminar_registro(), checar_catalogo_vacio()
 ARCHIVOS
   movimientos.txt  fecha,cliente,clave,minutos vistos,días de renta
   catalogo.txt     clave título género minutos año precio
