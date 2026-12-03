@@ -17,10 +17,10 @@ ESTRUCTURAS
   catalogo = {clave: (título, género, minutos, año, precio)}
   movimientos = [fecha, fecha, cliente, clave, minutos vistos, días de renta]
 PREGUNTAS DE NEGOCIO
-1. 
-2. 
-3. 
-4. 
+1. ¿Quién es el cliente más activo? 
+2. ¿Quién es el cliente que más gasta?
+3. ¿Cuál es el género más visto?
+4. ¿Cual es la pelicula que más dinero genera?
 """
 """ Declaraciones iniciales """
 # archivos
@@ -382,7 +382,7 @@ def main():
     op = input()
     match op:
         case 1: # mostrar catálogo
-            mostrar_catalogo()
+            mostrar_catalogo(catalogo)
         case 2: # buscar por texto
             pass
         case 3: # agregar registro
@@ -392,21 +392,21 @@ def main():
         case 5: # eliminar registro
             eliminar_registro()
         case 6: # registrar movimiento
-            registrar_predido()
+            registrar_predido(fecha, catalogo, movimiento)
         case 7: # historial
             historial_cliente()
         case 8: # resumen por categoría 
             ingresos_por_categoria(catalogo)
         case 9: # elemento mayor valor
-            clave_mayor()
+            clave_mayor(resumen)
         case 10: # alerta
             alerta()
         case 11: # ranking
-            pass
+            cliente_ranking()
         case 12: # reporte
             generar_reporte()
         case 0: # salir y guardar
-            pass
+            return
         case _:
             print("Esa opción no existe")
 main()
