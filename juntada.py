@@ -61,7 +61,7 @@ def pedir_float(msg_input="un float", msg_error="Error: no era un float"):
     return n
 def validar_clave(clave, dentro = True):
     # checa el formato de las claves
-    if clave.startswith("T-") and clave[-3::].isdigit():
+    if clave.startswith("T-") and clave[-3::].isdigit() and len(clave) == 5:
         # este if es para validar si quieres una clave existente o nueva
         if dentro:
             # True para existente
