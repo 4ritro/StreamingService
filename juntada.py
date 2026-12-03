@@ -1,9 +1,20 @@
+"""
+TC1038 Fundamentos de Programación - Situación Problema
+Sistema de información con archivos
+
+Tema del Equipo: Servicio de Streaming Digital por renta
+Integrantes y parte a cargo:
+José Hurtado - A01255215 - FUNCIONES
+Arturo Valenzuela - A01255217 - FUNCIONES
+Pablo Zazueta - A01255184 - Parte 2 y funciones auxiliares- pedir_texto() pedir_int() pedir_float() validar_clave() validar_año() validar_duracion() 
+                                                            validar_precio() agregar_registro() modificar_registro() eliminar_registro()
+"""
 """ Declaraciones iniciales """
 # archivos
-archivom = "movimientos.txt"
+archivom = "movimientos.txt" 
 archivoc = "catalogo.txt"
 ARCHIVO_REPORTE = "reporte.txt"
-# variables
+# esctructuras
 catalogo = {}
 movimientos = []
 """ Funciones auxiliares """
@@ -292,7 +303,66 @@ def eliminar_registro(): # opción 5
         # para evitar confusiones, si ingresas cualquier cosa, no te deja eliminarlo
         print("Ingresa 's' o 'n'")
 """ José Hurtado """
-# code here
+def registrar_pedido(fecha, catalogo, movimientos):
+    if fecha == -1:
+        print("La fecha no es válida")
+        return
+    usuario = input("Ingresa el usuario: ")
+    clave = input("Ingresa la clave: ")
+    if clave not in catalogo:
+        print("La clave del producto no se encuentra en el catálogo")
+        return
+    minutos = int(input("Cuantos minutos la haz visto????"))
+    dias = int(input("Ingresa los días que se va a rentar: "))
+    with open("movimientos.txt", "a", encoding = "utf-8") as f:
+        f.write(fecha + "," + usuario + "," + clave + "," + str(minutos) + "," + str(dias) + "\n")
+    movimientos.append((fecha, usuario, clave, minutos, dias))
+    print(movimientos)
+def fecha_valida():
+    fecha = input("Ingresa la fecha: ")
+    fecha_lista = fecha.split("-")
+    nueva_fecha = fecha_lista[0] + fecha_lista[1] + fecha_lista[2]
+    if nueva_fecha.isdigit():
+        return fecha
+    else:
+        return -1
+def historial_cliente():
+    busqueda = input("Ingresa una persona o clave: ")
+    with open("movimientos.txt", encoding = "utf-8") as f:
+        for linea in f:
+            fecha, usuario, clave, minutos, dias = linea.strip().split(",")
+            if clave == busqueda:
+                print(f"{fecha} {clave} {dias} días y {minutos} vistos")
+            elif usuario == busqueda:
+                print(f"{fecha} {clave} {dias} días y {minutos} vistos")
+def ingresos_por_categoria(catalogo):
+    resumen = {}
+    with open("movimientos.txt", encoding = "utf-8") as f:
+        for linea in f:
+            fecha, usuario, clave, minutos, dias = linea.strip().split(",")
+            for nombre, datos in catalogo.items():
+                if nombre == clave and datos[1] not in resumen:
+                    resumen[datos[1]] = int(minutos)
+                elif nombre == clave:
+                    resumen[datos[1]] += int(minutos)
+    return resumen
+def unidades_por_producto():
+    resumen = {}
+    with open("movimientos.txt", encoding = "utf-8") as f:
+        for linea in f:
+            fecha, usuario, clave, minutos, dias = linea.strip().split(",")
+            if clave not in resumen:
+                resumen[clave] = int(dias)
+            elif clave in resumen:
+                resumen[clave] += int(dias)
+    return resumen
+def clave_mayor(resumen):
+    mayor = 0
+    for nombre, datos in resumen.items():
+        if datos > mayor:
+            mayor = datos
+            mayor_nombre = nombre
+    return (mayor_nombre, mayor)
 
 """ Función Principal Principal """
 def main():
@@ -309,13 +379,13 @@ def main():
         case 5: # eliminar registro
             eliminar_registro()
         case 6: # registrar movimiento
-            pass
+            registrar_predido()
         case 7: # historial
-            pass
+            historial_cliente()
         case 8: # resumen por categoría 
-            pass
+            ingresos_por_categoria(catalogo)
         case 9: # elemento mayor valor
-            pass
+            clave_mayor()
         case 10: # alerta
             alerta()
         case 11: # ranking
