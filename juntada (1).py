@@ -382,11 +382,11 @@ def fecha_valida():
     fecha_lista = fecha.split("-")
     if int(fecha_lista[0]) > 2026 or int(fecha_lista[1]) > 12 or int(fecha_lista[2]) > 31:
         return -1
-    elif (int(fecha_lista[1]) == 04 or int(fecha_lista[1]) == 06 or int(fecha_lista[1]) == 09 or int(fecha_lista[1]) == 11) and int(fecha_lista[2]) > 30:
+    elif (fecha_lista[1] == "04" or fecha_lista[1] == "06" or fecha_lista[1] == "09" or fecha_lista[1] == "11") and int(fecha_lista[2]) > 30:
         return -1
-    elif int(fecha_lista[2]) > 29 and int(fecha_lista[1]) == 02 and (int(fecha_lista[0]) % 400 == 0 or (int(fecha_lista[0]) % 4 == 0 and int(fecha_lista[0]) % 100 != 0)):
+    elif int(fecha_lista[2]) > 29 and fecha_lista[1] == "02" and (int(fecha_lista[0]) % 400 == 0 or (int(fecha_lista[0]) % 4 == 0 and int(fecha_lista[0]) % 100 != 0)):
         return -1
-    elif int(fecha_lista[2]) > 28 and int(fecha_lista[1]) == 02:
+    elif int(fecha_lista[2]) > 28 and fecha_lista[1] == "02":
         return -1
     nueva_fecha = fecha_lista[0] + fecha_lista[1] + fecha_lista[2]
     if nueva_fecha.isdigit() and len(nueva_fecha) == 8 and len(fecha_lista[0]) == 4 and len(fecha_lista[1]) == 2:
