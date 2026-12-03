@@ -324,7 +324,18 @@ def eliminar_registro(): # opción 5
             if clave in lectura:
                 print("No se puede eliminar ese registro")
             else:
+                # lo borra del diccionario
                 del catalogo[clave]
+                # reescribe el archivo catalogo.txt sin la película eliminada
+                lineas = []
+                with open("catalogo (2).txt", "r", encoding="utf-8") as f:
+                    for linea in f:
+                        lineas.append(linea)
+                with open("catalogo (2).txt", "w", encoding="utf-8") as f:
+                    for linea in lineas:
+                        if linea.startswith(clave):
+                            continue
+                        f.write(linea)
                 print("Eliminación completada")
     elif seguro == "n":
         print("Eliminación cancelada")
@@ -431,8 +442,6 @@ def main():
             for i in cumplen:
                 print(f"{i}")
             print("Estas peliculas son antiguas, se recomienda reemplazarlas si sus rentas estan bajas")
-              
-            
         case 11: # ranking
             rank, gastos = pelicula_ranking(movimientos, catalogo)
             print("Peliculas que más generan: ")
@@ -443,7 +452,6 @@ def main():
             rank2, gastos2 = cliente_ranking(movimientos, catalogo)
             for cliente,puesto2 in rank2.items():
                 print(f"{cliente} - lugar {puesto2} (${gastos2[cliente]})")
-                
         case 12: # reporte
             generar_reporte(catalogo, movimientos, clave_mayor(genero_mas_visto(catalogo, movimientos)))
             print("guardado exitosamente")
