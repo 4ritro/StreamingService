@@ -4,14 +4,27 @@ Sistema de información con archivos
 
 Tema del Equipo: Servicio de Streaming Digital por renta
 Integrantes y parte a cargo:
-José Hurtado - A01255215 - FUNCIONES
-Arturo Valenzuela - A01255217 - FUNCIONES
-Pablo Zazueta - A01255184 - Parte 2 y funciones auxiliares- pedir_texto() pedir_int() pedir_float() validar_clave() validar_año() validar_duracion() 
-                                                            validar_precio() agregar_registro() modificar_registro() eliminar_registro()
+José Hurtado - A01255215 - Parte 1 y 5 - FUNCIONES
+Arturo Valenzuela - A01255217 - Parte 3 y 4 - FUNCIONES
+Pablo Zazueta - A01255184 - Parte 2 - pedir_texto() pedir_int() pedir_float() validar_clave() validar_año() validar_duracion() 
+                                      validar_precio() agregar_registro() modificar_registro() eliminar_registro()
+ARCHIVOS
+  movimientos.txt  fecha,cliente,clave,minutos vistos,días de renta
+  catalogo.txt     clave título género minutos año precio
+  reporte.txt      cliente mas rentan, cliente más gastadero, genero más visto, minutos vistos/genero, película más rentada, película más taquillera
+
+ESTRUCTURAS
+  catalogo = {clave: (título, género, minutos, año, precio)}
+  movimientos = [fecha, fecha, cliente, clave, minutos vistos, días de renta]
+PREGUNTAS DE NEGOCIO
+1. 
+2. 
+3. 
+4. 
 """
 """ Declaraciones iniciales """
 # archivos
-archivom = "movimientos.txt" 
+archivom = "movimientos.txt"
 archivoc = "catalogo.txt"
 ARCHIVO_REPORTE = "reporte.txt"
 # esctructuras
@@ -24,7 +37,7 @@ def pedir_texto(msg="texto aqui"):
     if len(texto) <= 0 or "," in texto: 
         print("Texto sin comas")
         texto = pedir_texto(msg)
-    return texto
+    return texto.strip()
 def pedir_int(msg_input="un int", msg_error="Error: no era un int"):
     # pide un número y valida que sea int
     try:
