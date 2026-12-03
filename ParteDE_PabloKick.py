@@ -58,6 +58,17 @@ def validar_precio(precio):
         return False
     return True
 # funciones principales
+def buscar_por_texto():
+    # devuelve las claves con coincidencias entre el texto ingresado y los títulos
+    resultados = []
+    texto = pedir_texto("Buscar: ")
+    for clave, campos in catalogo.items():
+        if texto.lower() in campos[0].lower():
+            resultados.append(clave)
+    if len(resultados) > 0:
+        return resultados
+    else:
+        return "Sin coincidencias"  
 def agregar_registro(): # opcion 3
     # pide los campos: clave, titulo, genero, duracion, año, precio
     # validando cada uno
