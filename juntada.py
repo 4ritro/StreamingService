@@ -82,7 +82,7 @@ def validar_precio(precio):
         return False
     return True
 """ Funciones Principales """
-""" Arturo VC """"
+""" Arturo VC """
 def cargar_catalogo(catalogo):
     with open(archivoc, encoding = "utf-8") as f:
         errores = 0
@@ -126,17 +126,19 @@ def alerta(catalogo): # opción 10
 def cliente_ranking(movimientos, catalogo):
     #total por persona
     gastos_cliente = {}
+    
     for i in movimientos:
         fecha, usuario, pelicula, m_vistos, dias_renta = i
-        for clave,datos in catalogo.items():
-            titulo, genero, duracion, anio, precio = datos
-            if clave == pelicula:
-                if usuario not in gastos_cliente:
-                    gastos_cliente[usuario] = precio*dias_renta
-                else:
-                    gastos_cliente[usuario] += precio*dias_renta
+
+        if usuario not in gastos_cliente:
+            gastos_cliente[usuario] = 0
+
+        titulo, genero, duracion, anio, precio = catalogo[pelicula]
+        gastos_cliente[usuario] += precio * dias_renta
+            
     for usuario in gastos_cliente:
-        gastos_cliente[usuario] = round(gastos_cliente[usuario], 2)  
+        gastos_cliente[usuario] = round(gastos_cliente[usuario], 2)
+        
     lugares = {}
     for usuario in gastos_cliente:
         lugares[usuario] = 1
@@ -150,13 +152,12 @@ def pelicula_ranking(movimientos, catalogo):
     gastos_pelicula = {}
     for clave,datos in catalogo.items():
         titulo, genero, duracion, anio, precio = datos
-        for i in movimientos:
-            fecha, usuario, pelicula, m_vistos, dias_renta = i
+        gastos_pelicula[clave] = 0
+        for movimiento in movimientos:
+            fecha, usuario, pelicula, m_vistos, dias_renta = movimiento
             if clave == pelicula:
-                if clave not in gastos_pelicula:
-                    gastos_pelicula[clave] = round(precio*dias_renta,2)
-                else:
-                    gastos_pelicula[clave] += round(precio*dias_renta,2)
+                gastos_pelicula[clave] += precio*dias_renta
+                
     for clave in gastos_pelicula:
         gastos_pelicula[clave] = round(gastos_pelicula[clave], 2)
     lugares = {}
@@ -194,6 +195,8 @@ def mayor_actividad(movimientos):
     return mejores_clientes
 def generar_reporte(catalogo, movimientos):
     with open(ARCHIVO_REPORTE, "w", encoding = "utf-8") as f:
+        f.write(f"Numero de registros: {len(catalogo)}\n")
+        f.write(f"Numero de movimientos: {len(movimientos)}\n")
         mejores = mayor_actividad(movimientos)
         f.write(f"Los clientes más activos son:\n")
         for i in mejores:
@@ -390,7 +393,9 @@ def clave_mayor(resumen):
 
 """ Función Principal Principal """
 def main():
-    op = input()
+    cargar_catalogo(catalogo)
+    cargar_movimientos(movimientos)
+    op = pedir_int()
     match op:
         case 1: # mostrar catálogo
             mostrar_catalogo(catalogo)
@@ -411,11 +416,20 @@ def main():
         case 9: # elemento mayor valor
             clave_mayor(resumen)
         case 10: # alerta
-            alerta()
+            cumplen = alerta(catalogo)
+            for i in cumplen:
+                print(f"{i}")
+            print("Estas peliculas son antiguas, se recomienda reemplazarlas si sus rentas estan bajas")
+              
+            
         case 11: # ranking
-            cliente_ranking()
+            rank, gastos = pelicula_ranking(movimientos, catalogo)
+            for peli,puesto in rank.items():
+                print(f"{peli} - lugar {puesto} (${gastos[peli]})")
+            
         case 12: # reporte
-            generar_reporte()
+            generar_reporte(catalogo, movimientos)
+            print("guardado exitosamente")
         case 0: # salir y guardar
             return
         case _:
