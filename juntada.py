@@ -209,6 +209,17 @@ def generar_reporte(catalogo, movimientos):
         for usuario, gasto in p_mayor_gasto.items():
             f.write(f"{usuario}: ${gasto:.2f}\n")
 """ Pablo Kick """
+def buscar_por_texto(): # opción 2
+    # devuelve las claves con coincidencias entre el texto ingresado y los títulos
+    resultados = []
+    texto = pedir_texto("Buscar: ")
+    for clave, campos in catalogo.items():
+        if texto.lower() in campos[0].lower():
+            resultados.append(clave)
+    if len(resultados) > 0:
+        return resultados
+    else:
+        return "Sin coincidencias"
 def agregar_registro(): # opcion 3
     # pide los campos: clave, titulo, genero, duracion, año, precio
     # validando cada uno
@@ -384,7 +395,7 @@ def main():
         case 1: # mostrar catálogo
             mostrar_catalogo(catalogo)
         case 2: # buscar por texto
-            pass
+            print(buscar_por_texto())
         case 3: # agregar registro
             agregar_registro()
         case 4: # modificar registro
